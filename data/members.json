@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-28T17:45:37.997Z",
+  "fetchedAt": "2026-11-28T23:04:02.608Z",
   "members": [
     {
       "name": "P_J_Gill",
@@ -180,42 +180,6 @@
       "prevGoals9": "1",
       "prevGoals10": "1",
       "favoritePosition": "forward"
-    },
-    {
-      "name": "VarsityJonny",
-      "gamesPlayed": "2",
-      "winRate": "100",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "0",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "44",
-      "passSuccessRate": "89",
-      "ratingAve": "8.2",
-      "tacklesMade": "4",
-      "tackleSuccessRate": "66",
-      "proName": "Jonny Sands",
-      "proPos": "14",
-      "proStyle": "0",
-      "proHeight": "186",
-      "proNationality": "136",
-      "proOverall": "83",
-      "proOverallStr": "83",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "midfielder"
     },
     {
       "name": "CHIN0_LOKZ650",
@@ -576,42 +540,6 @@
       "prevGoals9": "1",
       "prevGoals10": "0",
       "favoritePosition": "midfielder"
-    },
-    {
-      "name": "Michelangelo-021",
-      "gamesPlayed": "11",
-      "winRate": "72",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "2",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "71",
-      "passSuccessRate": "72",
-      "ratingAve": "6.9",
-      "tacklesMade": "10",
-      "tackleSuccessRate": "41",
-      "proName": "michelangelo",
-      "proPos": "5",
-      "proStyle": "0",
-      "proHeight": "168",
-      "proNationality": "83",
-      "proOverall": "81",
-      "proOverallStr": "81",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "defender"
     },
     {
       "name": "oxi7522",
@@ -1155,9 +1083,9 @@
     }
   ],
   "positionCount": {
-    "midfielder": 9,
+    "midfielder": 8,
     "goalkeeper": 1,
     "forward": 13,
-    "defender": 8
+    "defender": 7
   }
 }
