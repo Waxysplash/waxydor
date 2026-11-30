@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T02:43:43.212Z",
+  "fetchedAt": "2026-11-30T12:34:58.650Z",
   "members": [
     {
       "name": "P_J_Gill",
@@ -830,42 +830,6 @@
       "favoritePosition": "defender"
     },
     {
-      "name": "centre_damper3",
-      "gamesPlayed": "5",
-      "winRate": "60",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "0",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "69",
-      "passSuccessRate": "87",
-      "ratingAve": "7.1",
-      "tacklesMade": "2",
-      "tackleSuccessRate": "15",
-      "proName": "L. Rodri",
-      "proPos": "14",
-      "proStyle": "0",
-      "proHeight": "181",
-      "proNationality": "118",
-      "proOverall": "82",
-      "proOverallStr": "82",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "midfielder"
-    },
-    {
       "name": "Melo2Mellow",
       "gamesPlayed": "88",
       "winRate": "69",
@@ -1083,7 +1047,7 @@
     }
   ],
   "positionCount": {
-    "midfielder": 8,
+    "midfielder": 7,
     "goalkeeper": 1,
     "forward": 13,
     "defender": 7
