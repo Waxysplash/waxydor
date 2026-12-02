@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T21:07:44.674Z",
+  "fetchedAt": "2026-12-02T16:48:24.653Z",
   "members": [
     {
       "name": "P_J_Gill",
@@ -504,42 +504,6 @@
       "prevGoals9": "1",
       "prevGoals10": "0",
       "favoritePosition": "forward"
-    },
-    {
-      "name": "DDanDeleon",
-      "gamesPlayed": "20",
-      "winRate": "70",
-      "goals": "5",
-      "assists": "12",
-      "cleanSheetsDef": "0",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "33",
-      "passesMade": "263",
-      "passSuccessRate": "77",
-      "ratingAve": "7.1",
-      "tacklesMade": "17",
-      "tackleSuccessRate": "43",
-      "proName": "D. Koek",
-      "proPos": "14",
-      "proStyle": "0",
-      "proHeight": "169",
-      "proNationality": "64",
-      "proOverall": "85",
-      "proOverallStr": "85",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "1",
-      "prevGoals1": "1",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "1",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "1",
-      "prevGoals10": "0",
-      "favoritePosition": "midfielder"
     },
     {
       "name": "oxi7522",
@@ -1047,7 +1011,7 @@
     }
   ],
   "positionCount": {
-    "midfielder": 7,
+    "midfielder": 6,
     "goalkeeper": 1,
     "forward": 13,
     "defender": 7
