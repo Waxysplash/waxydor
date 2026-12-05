@@ -35,15 +35,12 @@
   .item { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; text-align: center; overflow: hidden; }
   .item .pic { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; margin-bottom: 12px;
     background: radial-gradient(70% 70% at 50% 40%, #3a3826, #1f1e15); }
-  .item svg { width: 78%; height: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
-  .item .crest { position: absolute; width: 18%; left: 41%; top: 33%; }
-  .item.cap .crest { top: 34%; width: 16%; left: 42%; }
-  .item.stk .crest { width: 46%; left: 27%; top: 22%; }
+  .item .pic img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 20px rgba(0,0,0,.45)); }
   .item b { display: block; color: var(--cream); font-family: var(--display); font-size: 18px; }
   .item span { color: var(--dim); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .item .lock { position: absolute; top: 24px; right: 24px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cream); background: var(--red); padding: 4px 8px; border-radius: 999px; }
-  .item:hover .pic svg { transform: rotate(-3deg) scale(1.04); }
-  .item .pic svg { transition: transform .3s var(--ease); }
+  .item .lock { position: absolute; z-index: 2; top: 24px; right: 24px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cream); background: var(--red); padding: 4px 8px; border-radius: 999px; }
+  .item:hover .pic img { transform: scale(1.04); }
+  .item .pic img { transition: transform .3s var(--ease); }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   .facts div { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
   .facts b { display: block; color: var(--cream); font-family: var(--display); font-size: 19px; margin-bottom: 4px; }
@@ -66,18 +63,10 @@
 
   <div class="sec-head rv"><h2>The first drop <em>(sneak peek)</em></h2></div>
   <div class="drop rv">
-    <div class="item"><span class="lock">Soon</span><div class="pic">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 30 L40 42 L14 76 L38 92 L52 76 L52 178 L148 178 L148 76 L162 92 L186 76 L160 42 L130 30 C124 44 112 50 100 50 C88 50 76 44 70 30 Z" fill="#e9dcbb"/><path d="M70 30 C76 44 88 50 100 50 C112 50 124 44 130 30" fill="none" stroke="#b9985a" stroke-width="5"/></svg>
-      <img class="crest" src="brand/crest.png" alt=""></div><b>Crest tee</b><span>Cream</span></div>
-    <div class="item"><span class="lock">Soon</span><div class="pic">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M74 26 C78 16 122 16 126 26 L160 40 L188 120 L164 128 L148 92 L148 182 L52 182 L52 92 L36 128 L12 120 L40 40 Z" fill="#2a2a1e" stroke="#57553b" stroke-width="3"/><path d="M74 26 C80 54 120 54 126 26" fill="#1f1e15" stroke="#57553b" stroke-width="3"/><rect x="70" y="140" width="60" height="26" rx="6" fill="#1f1e15"/></svg>
-      <img class="crest" src="brand/crest.png" alt=""></div><b>Phantoms hoodie</b><span>Olive</span></div>
-    <div class="item cap"><span class="lock">Soon</span><div class="pic">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M36 120 C36 66 66 46 100 46 C134 46 164 66 164 120 Z" fill="#9d3a2b"/><path d="M30 120 L170 120 C170 120 196 124 196 136 C196 144 160 140 100 140 C40 140 26 136 30 120 Z" fill="#7d2e22"/><circle cx="100" cy="46" r="6" fill="#7d2e22"/></svg>
-      <img class="crest" src="brand/crest.png" alt=""></div><b>Club cap</b><span>Red</span></div>
-    <div class="item stk"><span class="lock">Soon</span><div class="pic">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="30" y="30" width="140" height="140" rx="28" fill="#e9dcbb" transform="rotate(-6 100 100)"/></svg>
-      <img class="crest" src="brand/crest.png" alt=""></div><b>Sticker pack</b><span>Crest + more</span></div>
+    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/home-jersey.webp" alt="Phantoms home jersey, red pinstripe with the crest and PHANTOMS" loading="lazy"></div><b>Home jersey</b><span>Club red</span></div>
+    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/training-top.webp" alt="Phantoms training top in red" loading="lazy"></div><b>Training top</b><span>Club red</span></div>
+    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/phantoms-hoodie.webp" alt="Olive Phantoms hoodie with the crest" loading="lazy"></div><b>Phantoms hoodie</b><span>Olive</span></div>
+    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/crest-tee.webp" alt="Cream crest tee" loading="lazy"></div><b>Crest tee</b><span>Cream</span></div>
   </div>
 
   <div class="facts rv">
