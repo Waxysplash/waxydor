@@ -19,6 +19,9 @@ window.Waxy = (function () {
     const next = config.seasons[config.seasons.indexOf(season) + 1];
     if (next && new Date(next.start) <= now) {
       try { const f = await j("snapshots/" + next.id + "-start.json"); members = f; club = { ...club, overall: f.club.overall }; } catch (e) {}
+    } else if (now > new Date(season.end)) {
+      // Season closed but the next one hasn't started: use the totals frozen at the close (snapshots/<id>-end.json) if there is one.
+      try { const f = await j("snapshots/" + season.id + "-end.json"); members = f; club = { ...club, overall: f.club.overall }; } catch (e) {}
     }
     const R = WaxyRanking.rank({ config, members, matches: store.matches, snapshot: snap, season });
     const gaffer = R.gaffer;
