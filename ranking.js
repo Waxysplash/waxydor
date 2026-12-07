@@ -15,7 +15,7 @@
     // as a running total, so turning up and winning both count and sitting out stops the climb.
     ["pointsEarned", "Points earned on the pitch", "3 for a win and 1 for a draw in every game you play"],
   ];
-  const BREAKDOWN = ["goals", "assists", "cleanSheets", "saves", "tackles", "passes", "missedShots", "bigMisses", "penSaves", "penMisses", "streamMotm", "hatTricks", "conceded", "bigGames"];
+  const BREAKDOWN = ["goals", "assists", "cleanSheets", "saves", "tackles", "passes", "missedShots", "bigMisses", "penSaves", "penMisses", "streamMotm", "pr", "hatTricks", "conceded", "bigGames"];
 
   function inSeason(season) {
     return (m) => new Date(m.date) >= new Date(season.start) && new Date(m.date) <= new Date(season.end);
@@ -49,6 +49,10 @@
     // It's a flat bonus, so a big game doesn't multiply it.
     const streamMotm = new Map();
     for (const b of config.streamMotm || []) { const k = b.matchId + "|" + b.player; streamMotm.set(k, (streamMotm.get(k) || 0) + (b.count || 1)); }
+    // PR points (config.prPoints): the captain's nod for a good teammate, good locker-room behaviour, lifting the squad.
+    // Logged on one of that stream's games, one entry per nod; flat like Man of the Stream, so a big game doesn't multiply it.
+    const prPoints = new Map();
+    for (const b of config.prPoints || []) { const k = b.matchId + "|" + b.player; prPoints.set(k, (prPoints.get(k) || 0) + (b.count || 1)); }
     const posOf = (p) => POSITIONS.includes(p.pos) ? p.pos : "forward";
     // One match line, scored by the position played. bigExtra is what a big game adds on top.
     function scoreLine(p, x) {
@@ -73,6 +77,7 @@
       for (const k in got) total += got[k];
       const bigExtra = big.has(String(x.matchId)) || (C.playoffsAreBigGames && x.matchType === "playoffMatch") ? total * (C.bigGameMultiplier - 1) : 0;
       got.streamMotm = (streamMotm.get(x.matchId + "|" + p.name) || 0) * n(P.streamMotm);
+      got.pr = (prPoints.get(x.matchId + "|" + p.name) || 0) * n(P.pr);
       return { pos, cs, got, bigExtra };
     }
 

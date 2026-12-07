@@ -61,7 +61,8 @@
       "concededAllowance": 3,
       "penSave": 4,
       "penMiss": -4,
-      "streamMotm": 5
+      "streamMotm": 5,
+      "pr": 3
     }
   },
   "seasons": [
@@ -793,5 +794,6 @@
       "date": "2026-11-27",
       "note": "Man of the Stream for 27 Nov (last of Season 2); logged on his last game"
     }
-  ]
+  ],
+  "prPoints": []
 }
