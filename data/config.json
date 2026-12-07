@@ -497,6 +497,13 @@
       "opponent": "Kai XI",
       "date": "2026-11-15",
       "count": 1
+    },
+    {
+      "matchId": "239164273650194",
+      "player": "progreekgamer111",
+      "opponent": "chills fc",
+      "date": "2026-12-07",
+      "count": 2
     }
   ],
   "fanVote": {
@@ -795,5 +802,12 @@
       "note": "Man of the Stream for 27 Nov (last of Season 2); logged on his last game"
     }
   ],
-  "prPoints": []
+  "prPoints": [
+    {
+      "matchId": "239164273650194",
+      "player": "CHIN0_LOKZ650",
+      "date": "2026-12-07",
+      "note": "Good locker room attitude"
+    }
+  ]
 }
