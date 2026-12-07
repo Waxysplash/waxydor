@@ -15,13 +15,14 @@ window.Waxy = (function () {
     const now = new Date();
     const season = config.seasons.find((s) => s.id === param("season")) || config.seasons.find((s) => new Date(s.start) <= now && now <= new Date(s.end)) || config.seasons.at(-1);
     let snap = { members: [] }; try { snap = await j("snapshots/" + season.id + "-start.json"); } catch (e) {}
-    // A finished season (?season=s1) ends where the next one starts: use the totals frozen at that point, not today's.
+    // A finished season (?season=s2) uses the totals frozen at its close (snapshots/<id>-end.json) if there is one,
+    // otherwise the ones frozen when the next season started. Never today's, which include games after the close.
     const next = config.seasons[config.seasons.indexOf(season) + 1];
-    if (next && new Date(next.start) <= now) {
-      try { const f = await j("snapshots/" + next.id + "-start.json"); members = f; club = { ...club, overall: f.club.overall }; } catch (e) {}
-    } else if (now > new Date(season.end)) {
-      // Season closed but the next one hasn't started: use the totals frozen at the close (snapshots/<id>-end.json) if there is one.
-      try { const f = await j("snapshots/" + season.id + "-end.json"); members = f; club = { ...club, overall: f.club.overall }; } catch (e) {}
+    if (now > new Date(season.end)) {
+      let f = null;
+      try { f = await j("snapshots/" + season.id + "-end.json"); } catch (e) {}
+      if (!f && next && new Date(next.start) <= now) { try { f = await j("snapshots/" + next.id + "-start.json"); } catch (e) {} }
+      if (f) { members = f; if (f.club) club = { ...club, overall: f.club.overall }; }
     }
     const R = WaxyRanking.rank({ config, members, matches: store.matches, snapshot: snap, season });
     const gaffer = R.gaffer;
