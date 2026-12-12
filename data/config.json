@@ -531,6 +531,12 @@
     "note": "WaxyBot text commands and Twitch-name links. {user} = the chatter, {site} = the site link.",
     "timerGapMinutes": 6,
     "twitchToPlayer": {},
+    "rtgLatest": {
+      "note": "Newest Morocco Road to Glory episode on TikTok, promoted by the rtg timer (every 20 min while chat is active) and !rtg. Update ep, hook and tiktok when each episode posts.",
+      "ep": 11,
+      "hook": "Zabiri scored 8 in his first 2 games and we STILL went 8-7 😭",
+      "tiktok": "https://www.tiktok.com/@waxysplash/video/7717761526089731336"
+    },
     "tiktok": {
       "note": "WaxyBot on TikTok LIVE: tiktokbot/tiktok_relay.py on the stream PC forwards TikTok ! comments from Social Stream Ninja. Answers show as a toast on the vertical canvas and are typed into TikTok chat from the channel account. cooldown = seconds per TikTok viewer. twitchEcho also posts the answer in Twitch chat.",
       "on": true,
@@ -636,6 +642,12 @@
       }
     },
     "timers": [
+      {
+        "name": "rtg",
+        "rtg": true,
+        "minutes": 20,
+        "minLines": 8
+      },
       {
         "name": "queue",
         "text": "⚽ The Pro Clubs queue is OPEN. Type !join to get a game with Waxys Phantoms. Subs ⭐ get priority. Live queue: https://waxysplash.com/queue.html",

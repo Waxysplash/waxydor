@@ -291,6 +291,7 @@ export async function runTimers(config) {
   let queueOpen = null;
   const due = [];
   for (const t of timers) {
+    if (t.rtg && !rtgLine(config)) continue;
     const lines = await redis("INCR", "bot:timerlines:" + t.name);
     if (lines < (t.minLines || 5)) continue;
     if (t.whenQueueOpen) { queueOpen ??= (await queue.load()).open; if (!queueOpen) continue; }
@@ -304,8 +305,16 @@ export async function runTimers(config) {
   await redis("SET", "bot:timer:" + t.name, "1", "EX", (t.minutes || 15) * 60);
   await redis("SET", "bot:timerlines:" + t.name, 0);
   await redis("SET", "bot:timerlast:" + t.name, Date.now());
-  await say(t.text);
+  await say(t.rtg ? rtgLine(config) : t.text);
   await logEvent({ timer: t.name });
+}
+
+// The newest Morocco Road to Glory episode on TikTok, for the "rtg" timer and !rtg. Set by hand in
+// config.bot.rtgLatest { ep, hook, tiktok } each time an episode posts; empty means nothing to promote.
+export function rtgLine(config) {
+  const r = config.bot?.rtgLatest;
+  if (!r?.tiktok) return "";
+  return `🇲🇦 New Morocco Road to Glory${r.ep ? `: Ep ${r.ep}` : ""} is out on TikTok!${r.hook ? ` ${r.hook}` : ""} Watch, like and tell me what to change 👉 ${r.tiktok}`;
 }
 
 // Auto clip: when chat pops off (a burst of lines from several people, or a few people typing "clip it"),
@@ -407,6 +416,8 @@ export async function handleCommand(text, chatter) {
     }
     case "!waxydor":
       return `The Waxy d'Or race, every stat, every match: ${site}`;
+    case "!rtg": case "!roadtoglory":
+      return rtgLine(config) || "Morocco Road to Glory episodes: https://www.tiktok.com/@waxysplash";
     case "!uptime": {
       const { broadcaster } = await ids();
       const live = (await helix("GET", `streams?user_id=${broadcaster.id}`)).data?.[0];
@@ -491,13 +502,13 @@ export async function handleCommand(text, chatter) {
       return `There's no ${name} command.`;
     }
     case "!commands": case "!help": {
-      if (chatter.tiktok) return "WaxyBot on TikTok: !join [position] !leave !queue !table !race !me !link <EA name> !player <name> !last !record !waxydor";
+      if (chatter.tiktok) return "WaxyBot on TikTok: !join [position] !leave !queue !table !race !me !link <EA name> !player <name> !last !record !rtg !waxydor";
       const flat = (await redis("HGETALL", "bot:cmds")) || [];
       const fromChat = {};
       for (let k = 0; k < flat.length; k += 2) fromChat[flat[k]] = JSON.parse(flat[k + 1]);
       const all = { ...(config.bot?.commands || {}), ...fromChat };
       const text = Object.entries(all).filter(([, v]) => !(v && (v.mods || v.off))).map(([k]) => k).join(" ");
-      return `Commands: !join !leave !queue !clip !cotw !uptime !quote !table !race !me !player <name> !last !record !vote !followage !waxydor ${text}`.slice(0, 500);
+      return `Commands: !join !leave !queue !clip !cotw !uptime !quote !table !race !me !player <name> !last !record !rtg !vote !followage !waxydor ${text}`.slice(0, 500);
     }
     default: {
       // Text commands: from chat (!addcom) or config.bot.commands. A string, or { text, cooldown, mods }.
