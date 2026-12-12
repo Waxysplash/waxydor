@@ -223,7 +223,7 @@
     const b = r.breakdown, lbl = { goals: "goals", assists: "assists", cleanSheets: "clean sheets", saves: "saves", tackles: "tackles", passes: "passes", missedShots: "missed shots", bigMisses: "big misses", penSaves: "penalty saves", penMisses: "missed penalties", streamMotm: "Man of the Stream", pr: "PR (good teammate)", hatTricks: "hat-tricks", conceded: "goals conceded", bigGames: "big-game bonus" };
     const pts = WaxyRanking.BREAKDOWN.filter((k) => b[k]).map((k) => `${b[k] > 0 ? "+" : ""}${fmt1(b[k])} ${lbl[k]}`).join(" · ");
     const left = C.minGames - r.gp;
-    const status = r.gaffer ? "The gaffer · not in the race" : r.legend ? "Club legend · not in the race" : r.qualified ? "Qualified" : `Provisional · ${left} more app${left === 1 ? "" : "s"} to qualify`;
+    const status = r.gaffer ? "The gaffer · not in the race" : r.legend ? "Club legend · not in the race" : r.qualified ? (r.left ? "Qualified · left the club, stats from saved matches" : "Qualified") : `Provisional · ${left} more app${left === 1 ? "" : "s"} to qualify`;
     const v = r.vsPos;
     const vs = v ? `<div class="bd-pts">Against an average player in the same position: <b>${v.points.toFixed(2)}×</b> the contribution points, <b>${v.motm.toFixed(2)}×</b> the MOTMs, match rating <b>${v.rating >= 0 ? "+" : "−"}${Math.abs(v.rating).toFixed(2)}</b></div>` : "";
     return `<div class="bd-parts">${parts}${r.penalty ? `<span class="neg"><b>−${r.penalty}</b> red cards</span>` : ""}</div>
@@ -231,7 +231,7 @@
       <div class="bd-st">${status}${r.index != null ? ` · index ${r.index}` : ` · index shown from ${C.compareMinGames} apps`}</div>`;
   };
   const rowHtml = (r, i) => `<tr class="${r.qualified || r.gaffer || r.legend ? "" : "unq"} rank-${i} prow">
-        <td>${i}</td><td class="name">${r.name}${typeof i === "number" && sortKey === "index" && sortDir < 0 ? moveTag(r) : ""}<small>${r.pro || ""} · ${r.ovr || ""} OVR</small></td><td>${posShort[r.pos] || ""}</td>
+        <td>${i}</td><td class="name">${r.name}${typeof i === "number" && sortKey === "index" && sortDir < 0 ? moveTag(r) : ""}<small>${r.left ? "Left the club" : `${r.pro || ""} · ${r.ovr || ""} OVR`}</small></td><td>${posShort[r.pos] || ""}</td>
         <td>${r.gp}</td><td>${r.g}</td><td>${r.a}</td><td>${r.rating.toFixed(1)}</td><td>${r.mom}</td>
         <td>${r.winPct}%</td><td>${r.passPct}%</td><td>${r.passes}</td><td>${r.shotPct}%</td><td>${r.tacklePct}%</td><td>${r.tackles}</td>
         <td>${fmt1(r.ppg)}</td><td><span class="form">${r.form.map((f) => `<i class="${f}">${f}</i>`).join("") || "–"}</span></td>

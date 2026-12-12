@@ -103,11 +103,21 @@
       }
     }
 
-    const all = members.members.map((m) => {
+    // From Season 3 (season.keepLeavers, 12 Dec 2026) a player who leaves the club mid-season stays on the table:
+    // EA drops them from the roster, so their season is built from their saved matches and they are marked as left.
+    const roster = members.members.slice();
+    if (season.keepLeavers) {
+      const have = new Set(roster.map((m) => m.name));
+      for (const x of seasonMatches) for (const p of x.players) if (!have.has(p.name)) {
+        have.add(p.name);
+        roster.push({ ...(baseBy.get(p.name) || {}), name: p.name, left: true });
+      }
+    }
+    const all = roster.map((m) => {
       // Every saved match is scored by the position played in it.
       const lines = seasonMatches.flatMap((x) => x.players.filter((p) => p.name === m.name).map((p) => ({ p, x })));
       let d;
-      if (baseBy.has(m.name) || season.fromZero) {
+      if (!m.left && (baseBy.has(m.name) || season.fromZero)) {
         const b = baseBy.get(m.name) || {};
         d = (k) => n(m[k]) - n(b[k]);
       } else {
@@ -186,7 +196,7 @@
         name: m.name, pro: m.proName, pos, ovr: n(m.proOverall), gp, g, a, ga: g + a, mom, passes, tackles, reds,
         shots: totalShots, rating, shotPct, passPct, tacklePct, winPct, leaguePts: 3 * L.wins + L.draws, form, breakdown: br, savePct: L.sv + L.gc ? Math.round(100 * L.sv / (L.sv + L.gc)) : null,
         points: Math.round(contribution * 10) / 10, ppg: gp ? contribution / gp : 0, cmp, vsPos,
-        gaffer: m.name.toLowerCase() === gname,
+        gaffer: m.name.toLowerCase() === gname, left: !!m.left,
         legend: m.name.toLowerCase() !== gname && legendNames.has(m.name.toLowerCase()),
       };
     }).filter((r) => r.gp > 0);
