@@ -672,6 +672,21 @@
   },
   "queue": {
     "followersOnly": true,
+    "formation": "4-3-3 Attack",
+    "slots": [
+      "GK",
+      "LB",
+      "LCB",
+      "RCB",
+      "RB",
+      "LCM",
+      "RCM",
+      "CAM",
+      "LW",
+      "ST",
+      "RW"
+    ],
+    "captainSlot": "CAM",
     "matchesPerTurn": 1,
     "subMatchesPerTurn": 3,
     "subPriority": true,
@@ -680,7 +695,7 @@
     "noShowPenalty": 3,
     "tiktokAllowed": true,
     "rules": [
-      "Type !join in chat to get in. Followers only: WaxyBot checks automatically.",
+      "Type !join plus your spot in chat to get in line for it, e.g. !join LCB. Followers only: WaxyBot checks automatically.",
       "Mic on, play your position, no rage quits. A rage quit takes you out of the queue for the night.",
       "1 match per turn (subs: 3), then back of the queue. If nobody is waiting, you stay on.",
       "When you're called, accept the Waxys Phantoms invite within 2 minutes or you drop back 3 places.",

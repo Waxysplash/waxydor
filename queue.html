@@ -53,6 +53,27 @@
   .q-row .acts button:hover { border-color: var(--accent); }
   .q-clear { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; background: transparent; color: var(--red, #9d3a2b); border: 1px solid currentColor; border-radius: 8px; padding: 6px 12px; margin-left: 8px; }
   .q-clear:hover { background: var(--red, #9d3a2b); color: var(--cream, #e9dcbb); }
+  /* The formation: one marker per spot, with who's on and how many are in line. Attack at the top. */
+  .pitch { position: relative; max-width: 560px; aspect-ratio: 4 / 5; margin: 18px auto 6px; border-radius: 14px; overflow: hidden;
+    border: 2px solid rgba(185,152,90,.55); background: repeating-linear-gradient(180deg, #2c3418 0 10%, #27301a 10% 20%); }
+  .pitch .ln { position: absolute; border: 2px solid rgba(233,220,187,.18); pointer-events: none; }
+  .pitch .half { left: 0; right: 0; top: 50%; border-width: 2px 0 0; }
+  .pitch .circle { left: 50%; top: 50%; width: 24%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+  .pitch .box-t { left: 25%; right: 25%; top: 0; height: 15%; border-top: 0; }
+  .pitch .box-b { left: 25%; right: 25%; bottom: 0; height: 15%; border-bottom: 0; }
+  .pitch-name { position: absolute; left: 12px; bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(233,220,187,.55); }
+  .slot { position: absolute; transform: translate(-50%, -50%); width: 21%; text-align: center; }
+  .slot .dot { width: clamp(40px, 11vw, 54px); aspect-ratio: 1; margin: 0 auto 4px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: #1b1a12; border: 2px solid var(--brass, #b9985a); color: var(--cream, #e9dcbb); font-weight: 800; font-size: clamp(11px, 2.8vw, 14px); }
+  .slot.on .dot { background: var(--brass, #b9985a); color: #1b1a12; }
+  .slot.gaffer .dot { background: var(--red, #9d3a2b); border-color: var(--gold, #d9a63b); }
+  .slot .cnt { position: absolute; top: -6px; right: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--gold, #d9a63b); color: #1b1a12; font-size: 11px; font-weight: 800; line-height: 20px; }
+  .slot .who { font-size: clamp(10px, 2.6vw, 12.5px); font-weight: 700; color: var(--cream, #e9dcbb); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px #000; }
+  .slot .wait { font-size: clamp(9px, 2.3vw, 11px); color: rgba(233,220,187,.7); }
+  @media (max-width: 560px) { .pitch { aspect-ratio: 5 / 8; } }
+  .lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .line h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .line .q-row { grid-template-columns: 30px 1fr auto; }
 </style>
 </head>
 <body>
@@ -69,10 +90,11 @@
 
   <div class="card" id="liveCard">
     <div class="q-status" id="status"><span class="q-dot"></span><b>Loading…</b></div>
+    <div class="pitch" id="pitch" aria-label="The formation, with how many are in line for each spot"></div>
     <h3 style="margin-top:16px">On the pitch</h3>
     <div class="q-list" id="playing"></div>
-    <h3 style="margin-top:16px">In the queue</h3>
-    <div class="q-list" id="waiting"></div>
+    <h3 style="margin-top:16px">In line, by position</h3>
+    <div class="lines" id="waiting"></div>
     <div class="note" id="updated"></div>
   </div>
   <div class="note" id="captain"></div>
@@ -81,10 +103,10 @@
     <h3>How to join</h3>
     <ol class="rules">
       <li>Follow <a href="https://twitch.tv/waxysplash">twitch.tv/waxysplash</a> and come to a Pro Clubs stream.</li>
-      <li>When the queue is open, type <code>!join</code> in chat. That's it: WaxyBot knows who you are from your Twitch name. Add anything you like after it (your position, your EA name), e.g. <code>!join ST</code>.</li>
+      <li>When the queue is open, type <code>!join</code> in chat. That's it: WaxyBot knows who you are from your Twitch name. Add your spot to get in line for it, e.g. <code>!join LCB</code>. You wait behind everyone already in line for that spot (subs go first). Add your EA name after it if you like.</li>
       <li>When WaxyBot tags you, watch for the <b>Waxys Phantoms</b> invite in EA FC and accept it.</li>
     </ol>
-    <div class="note cmds">In chat: <code>!join</code> <code>!leave</code> <code>!queue</code> · Positions: GK CB LB RB CDM CM CAM LM RM LW RW ST, or ANY.</div>
+    <div class="note cmds">In chat: <code>!join</code> <code>!leave</code> <code>!queue</code> · We play 4-3-3 Attack: GK LB LCB RCB RB LCM RCM LW ST RW, or ANY to play anywhere. CAM is the gaffer&#39;s. CB or CM puts you in the shorter of the two lines.</div>
   </div>
 
   <div class="card">
@@ -142,18 +164,40 @@
 
   const row = (e, i, playing) => `<div class="q-row ${e.sub ? "sub" : ""}${captain && !playing ? " pick" : ""}${captain && playing ? " has-acts" : ""}"${captain && !playing ? ` data-login="${esc(e.login)}" title="Put ${esc(e.name)} on the pitch"` : ""}><div class="rk">${playing ? "▶" : i + 1}</div>
     <div class="nm">${esc(e.name)}${e.sub ? '<span class="badge-sub">SUB</span>' : ""}${e.tiktok ? '<span class="badge-sub badge-tt" title="From TikTok LIVE: invite their EA name">TIKTOK</span>' : ""}${e.note ? `<small>${esc(e.note)}</small>` : ""}</div>
-    <div class="ps">${e.pos && e.pos !== "ANY" ? esc(e.pos) : ""}</div><div class="left">${playing ? `${e.matchesLeft} match${e.matchesLeft === 1 ? "" : "es"} left` : ""}</div>${captain && playing ? `<div class="acts">
+    ${playing ? `<div class="ps">${e.pos && e.pos !== "ANY" ? esc(e.pos) : ""}</div>` : ""}<div class="left">${playing ? `${e.matchesLeft} match${e.matchesLeft === 1 ? "" : "es"} left` : ""}</div>${captain && playing ? `<div class="acts">
     <button data-act="back" data-login="${esc(e.login)}" title="Back to the front of the queue">Back to queue</button><button data-act="remove" data-login="${esc(e.login)}" title="Take off the pitch and out of the queue">Remove</button></div>` : ""}</div>`;
+  // Where each spot of the formation sits on the pitch (x %, y %), attack at the top.
+  const SPOT = { LW: [17, 15], ST: [50, 10], RW: [83, 15], CAM: [50, 33], LCM: [30, 51], RCM: [70, 51], LDM: [35, 58], RDM: [65, 58], CDM: [50, 58],
+    LB: [12, 71], LCB: [37, 76], RCB: [63, 76], RB: [88, 71], CB: [50, 76], GK: [50, 91] };
+  function pitch(s, show) {
+    const F = s.formation || { name: Q.formation || "4-3-3 Attack", slots: Q.slots || [], captainSlot: Q.captainSlot };
+    const lines = (p) => show ? s.waiting.filter((e) => e.pos === p) : [];
+    $("#pitch").innerHTML = `<div class="ln half"></div><div class="ln circle"></div><div class="ln box-t"></div><div class="ln box-b"></div>
+      <div class="pitch-name">${esc(F.name)}</div>` + F.slots.map((p) => {
+      const [x, y] = SPOT[p] || [50, 50], gaffer = p === F.captainSlot;
+      const on = show ? s.playing.find((e) => e.pos === p) : null, n = lines(p).length;
+      return `<div class="slot${gaffer ? " gaffer" : on ? " on" : ""}" style="left:${x}%;top:${y}%" title="${gaffer ? "The gaffer's spot" : `${n} in line for ${p}`}">
+        <div class="dot">${esc(p)}${!gaffer && n ? `<span class="cnt">${n}</span>` : ""}</div>
+        <div class="who">${gaffer ? "Waxysplash" : on ? esc(on.name) : "Open"}</div>
+        <div class="wait">${gaffer ? "Gaffer" : n ? `${n} in line` : on ? "" : "!join " + esc(p)}</div></div>`;
+    }).join("");
+    return F;
+  }
   function render(s) {
       $("#status").className = "q-status" + (s.open ? " open" : "");
-      $("#status").innerHTML = `<span class="q-dot"></span><b>${s.open ? "Queue is OPEN" : "Queue is closed"}</b><span class="note" style="margin:0">${s.open ? "Type !join in chat" : "It opens on Pro Clubs streams"}</span>`;
+      $("#status").innerHTML = `<span class="q-dot"></span><b>${s.open ? "Queue is OPEN" : "Queue is closed"}</b><span class="note" style="margin:0">${s.open ? "Type !join plus your spot, e.g. !join LCB" : "It opens on Pro Clubs streams"}</span>`;
       // While the queue is closed, fans don't see the last stream's names (they stay until the captain clears them).
-      if (!s.open && !captain) {
+      const show = s.open || captain;
+      const F = pitch(s, show);
+      if (!show) {
         $("#playing").innerHTML = `<div class="note">Nobody until the next stream.</div>`;
         $("#waiting").innerHTML = `<div class="note">Empty until the queue opens.</div>`;
       } else {
         $("#playing").innerHTML = s.playing.length ? s.playing.map((e, i) => row(e, i, true)).join("") : `<div class="note">Nobody from the queue right now.</div>`;
-        $("#waiting").innerHTML = s.waiting.length ? s.waiting.map((e, i) => row(e, i, false)).join("") : `<div class="note">${s.open ? "Empty. Be first: !join" : "Empty."}</div>`;
+        // One line per spot, in queue order (subs first), then the any-position line.
+        const groups = [...F.slots.filter((p) => p !== F.captainSlot), "ANY"].map((p) => [p, s.waiting.filter((e) => e.pos === p || (p === "ANY" && !F.slots.includes(e.pos)))]).filter(([, l]) => l.length);
+        $("#waiting").innerHTML = groups.length ? groups.map(([p, l]) => `<div class="line"><h4>${p === "ANY" ? "Any position" : esc(p)} · ${l.length}</h4><div class="q-list">${l.map((e, i) => row(e, i, false)).join("")}</div></div>`).join("")
+          : `<div class="note">${s.open ? "Empty. Be first: !join plus your spot" : "Empty."}</div>`;
       }
       $("#updated").textContent = s.updatedAt ? "Updated " + new Date(s.updatedAt).toLocaleTimeString() : "";
   }

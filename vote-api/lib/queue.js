@@ -5,8 +5,35 @@ import { redis } from "./shared.js";
 import { pushAlert, tiktokChat } from "./alerts.js";
 
 const KEY = "queue:state";
-const POSITIONS = ["GK", "CB", "LB", "RB", "LWB", "RWB", "CDM", "CM", "CAM", "LM", "RM", "LW", "RW", "CF", "ST", "ANY"];
-const ALIAS = { STRIKER: "ST", KEEPER: "GK", GOALIE: "GK", DEF: "CB", MID: "CM", WINGER: "LW", FILL: "ANY", FLEX: "ANY" };
+// The queue lines up behind the spots of the club's formation (config.queue.slots, 4-3-3 Attack since 12 Dec 2026).
+// The captain's own spot (config.queue.captainSlot, CAM) is never queued for. Everyone waits in one list, in order;
+// a position's line is just the people in that list who want that spot. ANY = happy to play anywhere.
+const SLOTS = ["GK", "LB", "LCB", "RCB", "RB", "LCM", "RCM", "CAM", "LW", "ST", "RW"];
+const ALIAS = { STRIKER: "ST", CF: "ST", KEEPER: "GK", GOALIE: "GK", GOALKEEPER: "GK", LWB: "LB", RWB: "RB", LM: "LW", RM: "RW", FILL: "ANY", FLEX: "ANY", ANY: "ANY" };
+// A position that covers two or more spots (CB, CM...) goes into whichever of those lines is shortest.
+const GROUPS = { CB: ["LCB", "RCB"], CM: ["LCM", "RCM"], CDM: ["LCM", "RCM"], MID: ["LCM", "RCM"], DEF: ["LCB", "RCB", "LB", "RB"], WINGER: ["LW", "RW"], WING: ["LW", "RW"] };
+const openSlots = (rules) => (rules.slots || SLOTS).filter((p) => p !== rules.captainSlot);
+const lineOf = (s, pos) => s.waiting.filter((e) => e.pos === pos);
+// Turns what someone typed into a spot: a slot, "ANY", "CAPTAIN" (the captain's spot) or null (not a position).
+function resolve(t, s, rules) {
+  const u = String(t || "").toUpperCase(), open = openSlots(rules);
+  if (!u) return null;
+  if (u === rules.captainSlot) return "CAPTAIN";
+  if (open.includes(u)) return u;
+  if (ALIAS[u] && (ALIAS[u] === "ANY" || open.includes(ALIAS[u]))) return ALIAS[u];
+  const g = (GROUPS[u] || []).filter((p) => open.includes(p));
+  return g.length ? g.reduce((a, b) => (lineOf(s, b).length < lineOf(s, a).length ? b : a)) : null;
+}
+// Entries saved before the formation (CB, CM, CAM...) are read as a matching spot, or ANY.
+function norm(pos, rules) {
+  const open = openSlots(rules), u = String(pos || "ANY").toUpperCase();
+  if (open.includes(u) || u === "ANY") return u;
+  if (ALIAS[u] && open.includes(ALIAS[u])) return ALIAS[u];
+  return (GROUPS[u] || []).find((p) => open.includes(p)) || "ANY";
+}
+const fixAll = (s, rules) => { for (const e of [...s.waiting, ...s.playing]) e.pos = norm(e.pos, rules); };
+// "#2 in line for LCB" / "#1 in the any-position line"
+const lineText = (s, e) => `#${lineOf(s, e.pos).indexOf(e) + 1} in line for ${e.pos === "ANY" ? "any position" : e.pos}`;
 
 export const empty = () => ({ open: false, playing: [], waiting: [], updatedAt: null });
 
@@ -42,14 +69,15 @@ function enqueue(s, rules, e) {
 }
 
 export function publicView(s, rules) {
+  fixAll(s, rules);
   return {
     open: s.open, updatedAt: s.updatedAt,
+    formation: { name: rules.formation || "4-3-3 Attack", slots: rules.slots || SLOTS, captainSlot: rules.captainSlot || null },
     playing: s.playing.map(({ login, name, pos, note, sub, tiktok, left }) => ({ login, name, pos, note, sub, tiktok: !!tiktok, matchesLeft: left })),
     waiting: ordered(s, rules).map(({ login, name, pos, note, sub, tiktok }) => ({ login, name, pos, note, sub, tiktok: !!tiktok })),
   };
 }
 
-const posOf = (t) => { const u = String(t || "").toUpperCase(); return POSITIONS.includes(u) ? u : ALIAS[u] || null; };
 const turns = (rules, sub) => (sub ? rules.subMatchesPerTurn : rules.matchesPerTurn);
 const where = (s, rules, login) => s.waiting.findIndex((e) => e.login === login) + 1;
 // TikTok viewers (login "tt:<name>", from lib/tiktok.js) get 🎵 instead of @, since an @ on Twitch can't reach them.
@@ -91,15 +119,25 @@ export async function command(c, args, chatter, rules, isFollower) {
       else if (rules.followersOnly && !chatter.mod && !(await isFollower(chatter.id))) return `@${chatter.name} follow the channel first, then !join again.`;
       if (await redis("GET", "queue:ban:" + me)) return `@${chatter.name} you're out of the queue for tonight.`;
       // Anything after !join is fine: it's kept as their note (Streamlabs-style), and a position in it is picked up.
-      const note = args.join(" ").replace(/\s+/g, " ").trim().slice(0, 40);
-      const pos = args.map(posOf).find(Boolean) || "ANY";
+      const who = chatter.tiktok ? chatter.name : `@${chatter.name}`;
       return withLock((s) => {
-        if (!s.open) return `@${chatter.name} the queue is closed right now.`;
-        if (s.playing.some((e) => e.login === me)) return `@${chatter.name} you're on the pitch already.`;
+        if (!s.open) return `${who} the queue is closed right now.`;
+        if (s.playing.some((e) => e.login === me)) return `${who} you're on the pitch already.`;
+        fixAll(s, rules);
+        const asked = args.map((a) => resolve(a, s, rules)).filter(Boolean);
+        if (asked[0] === "CAPTAIN") return `${who} ${rules.captainSlot} is the gaffer's spot. Pick another: ${openSlots(rules).join(" ")}, or ANY. e.g. !join ST`;
+        const pos = asked[0] || "ANY";
+        // Anything else after !join is kept as their note (e.g. their EA name).
+        const note = args.filter((a) => !resolve(a, s, rules)).join(" ").replace(/\s+/g, " ").trim().slice(0, 40);
         const old = s.waiting.find((e) => e.login === me);
-        if (old) { Object.assign(old, { pos, note, sub: !!chatter.sub }); return `@${chatter.name} you're already in, #${where(s, rules, me)}${note ? ` (updated: ${note})` : ""}.`; }
+        if (old) {
+          // Same list place; only the position line (and note) changes.
+          Object.assign(old, { pos: asked[0] ? pos : old.pos, note: note || old.note, sub: !!chatter.sub });
+          return `${who} you're already in: ${lineText(s, old)}.`;
+        }
         enqueue(s, rules, { login: me, name: chatter.name, pos, note, sub: chatter.sub, tiktok: chatter.tiktok });
-        return `@${chatter.name} you're in the queue at #${where(s, rules, me)}${chatter.sub && rules.subPriority ? " · ⭐ sub priority" : ""}.`;
+        const e = s.waiting.find((x) => x.login === me);
+        return `${who} you're in: ${lineText(s, e)}${chatter.sub && rules.subPriority ? " · ⭐ sub priority" : ""}.${pos === "ANY" ? " Add a spot to pick one, e.g. !join LCB" : ""}`;
       });
     }
     case "!leave":
@@ -111,39 +149,46 @@ export async function command(c, args, chatter, rules, isFollower) {
     case "!queue": case "!q": case "!position": {
       const s = await load();
       if (!s.open && !s.waiting.length && !s.playing.length) return "The queue is closed. It opens on Pro Clubs streams: just type !join.";
+      fixAll(s, rules);
       const list = ordered(s, rules);
-      const mine = where(s, rules, me);
+      const mine = list.find((e) => e.login === me);
       const on = s.playing.some((e) => e.login === me);
-      const next = list.slice(0, 5).map((e, i) => `${i + 1}. ${e.name}${e.sub ? "⭐" : ""}${e.pos && e.pos !== "ANY" ? ` (${e.pos})` : ""}`).join(" | ");
-      return `${s.open ? "Queue OPEN" : "Queue closed"} · ${list.length} waiting${next ? ": " + next : ""}${on ? ` · @${chatter.name} you're playing now` : mine ? ` · @${chatter.name} you're #${mine}` : ""}`;
+      // How many are in line for each spot of the formation, then the any-position line.
+      const lines = [...openSlots(rules), "ANY"].map((p) => [p, lineOf(s, p).length]).filter(([, k]) => k).map(([p, k]) => `${p} ${k}`).join(", ");
+      return `${s.open ? "Queue OPEN" : "Queue closed"} · ${list.length} waiting${lines ? " · in line: " + lines : ""}${on ? ` · @${chatter.name} you're playing now` : mine ? ` · @${chatter.name} you're ${lineText(s, mine)}` : ""}`;
     }
   }
 
   // Everything below is for mods and the captain.
   if (!chatter.mod) return null;
   switch (c) {
-    case "!qopen": return withLock((s) => { s.open = true; return "The Pro Clubs queue is OPEN! Type !join to get in (add your position if you like, e.g. !join ST). Followers only · subs get priority, 3 matches and first pick of position."; });
+    case "!qopen": return withLock((s) => { s.open = true; return "The Pro Clubs queue is OPEN! Type !join plus your spot to get in line for it, e.g. !join LCB (4-3-3: GK LB LCB RCB RB LCM RCM LW ST RW, or ANY). Followers only · subs get priority, 3 matches and first pick of position."; });
     case "!qclose": return withLock((s) => { s.open = false; return `Queue closed. ${s.waiting.length} still waiting stay in line for now.`; });
     case "!qclear": return withLock((s) => { Object.assign(s, { ...empty(), open: s.open }); return "Queue cleared."; });
     case "!next": case "!pick": case "!random": {
       // !next = first in line · !next 3 = the next three · !next CB = first who wants CB (or ANY; subs are first in line,
       // so they get first pick) · !pick @name = that person · !random = a random waiting player (Streamlabs-style).
       const count = /^\d+$/.test(args[0] || "") ? Math.min(+args[0], 11) : 1;
-      const want = posOf(args[0]);
       return withLock(async (s) => {
+        fixAll(s, rules);
+        // !next LCB = first in the LCB line; !next CB = first in either centre-back line. Nobody there: the any-position line.
+        const u = String(args[0] || "").toUpperCase(), open = openSlots(rules);
+        const wantSet = c !== "!next" ? null : open.includes(u) ? [u] : ALIAS[u] && open.includes(ALIAS[u]) ? [ALIAS[u]] : (GROUPS[u] || []).filter((p) => open.includes(p));
+        const want = wantSet && wantSet.length ? wantSet : null;
         const called = [];
         for (let i = 0; i < count; i++) {
           const list = ordered(s, rules);
           const pick = c === "!pick" ? list.find((e) => is(e, target))
             : c === "!random" ? list[Math.floor(Math.random() * list.length)]
-            : want ? list.find((e) => e.pos === want) || list.find((e) => e.pos === "ANY") : list[0];
+            : want ? list.find((e) => want.includes(e.pos)) || list.find((e) => e.pos === "ANY") : list[0];
           if (!pick) break;
           s.waiting = s.waiting.filter((e) => e !== pick);
-          s.playing.push({ ...pick, pos: want || pick.pos, left: turns(rules, pick.sub), calledAt: Date.now() });
-          called.push(pick);
+          const pos = want && !want.includes(pick.pos) ? want[0] : pick.pos;
+          s.playing.push({ ...pick, pos, left: turns(rules, pick.sub), calledAt: Date.now() });
+          called.push({ ...pick, pos });
         }
-        if (!called.length) return c === "!pick" ? `${target || "That player"} isn't waiting in the queue.` : want ? `Nobody in the queue for ${want}.` : "Nobody waiting in the queue.";
-        return `${called.map(tag).join(", ")} you're up! Watch for the Waxys Phantoms invite and accept it within ${rules.inviteMinutes} minutes.${called.length === 1 ? ` ${turns(rules, called[0].sub)} match${turns(rules, called[0].sub) === 1 ? "" : "es"}${called[0].note ? ` · ${called[0].note}` : ""}.` : ""}` +
+        if (!called.length) return c === "!pick" ? `${target || "That player"} isn't waiting in the queue.` : want ? `Nobody in line for ${want.join(" or ")}, or for any position.` : "Nobody waiting in the queue.";
+        return `${called.map((e) => `${tag(e)}${e.pos !== "ANY" ? ` (${e.pos})` : ""}`).join(", ")} you're up! Watch for the Waxys Phantoms invite and accept it within ${rules.inviteMinutes} minutes.${called.length === 1 ? ` ${turns(rules, called[0].sub)} match${turns(rules, called[0].sub) === 1 ? "" : "es"}${called[0].note ? ` · ${called[0].note}` : ""}.` : ""}` +
           await sign(called, rules).catch((e) => { console.error("signing", e.message); return ""; }) +
           await tellTikTok(called, rules).then(() => "", (e) => { console.error("tiktok call-up", e.message); return ""; });
       });
@@ -190,7 +235,7 @@ export async function command(c, args, chatter, rules, isFollower) {
         s.playing = s.playing.filter((x) => x !== e);
         // Missed the invite: back in line behind the next noShowPenalty players, sub or not.
         s.waiting.splice(Math.min(rules.noShowPenalty, s.waiting.length), 0, { login: e.login, name: e.name, pos: e.pos, note: e.note, sub: e.sub, ...(e.tiktok ? { tiktok: true } : {}) });
-        return `${tag(e)} missed the invite, back in the queue at #${where(s, rules, e.login)}. !next for the next player.`;
+        return `${tag(e)} missed the invite, back in the queue, ${lineText(s, s.waiting.find((x) => x.login === e.login))}. !next for the next player.`;
       });
     case "!kick":
       // Rage quit or no mic: out of the queue for the rest of the night.
