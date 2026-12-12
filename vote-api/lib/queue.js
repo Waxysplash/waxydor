@@ -162,7 +162,7 @@ export async function command(c, args, chatter, rules, isFollower) {
   // Everything below is for mods and the captain.
   if (!chatter.mod) return null;
   switch (c) {
-    case "!qopen": return withLock((s) => { s.open = true; return "The Pro Clubs queue is OPEN! Type !join plus your spot to get in line for it, e.g. !join LCB (4-3-3: GK LB LCB RCB RB LCM RCM LW ST RW, or ANY). Followers only · subs get priority, 3 matches and first pick of position."; });
+    case "!qopen": return withLock((s) => { s.open = true; return `The Pro Clubs queue is OPEN! Type !join plus your spot to get in line for it, e.g. !join LCB (4-3-3: GK LB LCB RCB RB LCM RCM LW ST RW, or ANY). Followers only · subs get priority, 3 matches and first pick of position. See the lines: ${(rules.siteUrl || "https://waxysplash.com/").replace(/\/?$/, "/")}queue.html`; });
     case "!qclose": return withLock((s) => { s.open = false; return `Queue closed. ${s.waiting.length} still waiting stay in line for now.`; });
     case "!qclear": return withLock((s) => { Object.assign(s, { ...empty(), open: s.open }); return "Queue cleared."; });
     case "!next": case "!pick": case "!random": {
