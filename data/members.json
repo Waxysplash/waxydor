@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T21:04:59.917Z",
+  "fetchedAt": "2026-12-12T21:06:52.931Z",
   "members": [
     {
       "name": "jojoflow_tfc_12",
@@ -902,42 +902,6 @@
       "favoritePosition": "goalkeeper"
     },
     {
-      "name": "caspern666",
-      "gamesPlayed": "3",
-      "winRate": "100",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "1",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "25",
-      "passSuccessRate": "80",
-      "ratingAve": "6.8",
-      "tacklesMade": "1",
-      "tackleSuccessRate": "33",
-      "proName": "S. Stewart Odd",
-      "proPos": "5",
-      "proStyle": "0",
-      "proHeight": "195",
-      "proNationality": "74",
-      "proOverall": "84",
-      "proOverallStr": "84",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "defender"
-    },
-    {
       "name": "briinc",
       "gamesPlayed": "4",
       "winRate": "25",
@@ -1194,6 +1158,6 @@
     "midfielder": 9,
     "goalkeeper": 2,
     "forward": 13,
-    "defender": 8
+    "defender": 7
   }
 }
