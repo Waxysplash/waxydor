@@ -848,6 +848,13 @@
       "player": "MXTTHlAS",
       "opponent": "Esky Bros FC",
       "date": "2026-12-11"
+    },
+    {
+      "matchId": "249140596010063",
+      "player": "AuzzyBoz",
+      "opponent": "HCM United",
+      "date": "2026-12-12",
+      "note": "Man of the Stream, fan and gaffer voted: back from a hiatus, CB and ST, 5 goals in 4 games"
     }
   ],
   "prPoints": [
@@ -877,6 +884,13 @@
       "opponent": "cuhss",
       "date": "2026-12-11",
       "note": "Good teammate (captain pick)"
+    },
+    {
+      "matchId": "249156632000241",
+      "player": "MXTTHlAS",
+      "opponent": "Veri Cani FC",
+      "date": "2026-12-12",
+      "note": "Good PR all stream"
     }
   ]
 }
