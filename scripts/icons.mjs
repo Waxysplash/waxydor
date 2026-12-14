@@ -1,4 +1,5 @@
-// Builds the site's small crest, browser icons and link-preview image from brand/logo.png.
+// Builds the site's small crest, browser icons and link-preview image from brand/logo.png (crest v2, 13 Dec 2026).
+// Square icons use brand/mark.png (star + shield + W, no banner), since the full crest is unreadable at 32 px.
 // Run: node scripts/icons.mjs   (writes brand/crest.png, brand/icon-*.png, favicon.ico, brand/og.png)
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
 import { writeFileSync } from "node:fs";
@@ -10,12 +11,13 @@ GlobalFonts.registerFromPath(join(ROOT, "brand/fonts/BarlowCondensed-ExtraBold.t
 GlobalFonts.registerFromPath(join(ROOT, "brand/fonts/Barlow-Bold.ttf"), "Barlow");
 const C = { cream: "#e9dcbb", olive: "#2a2a1e", brass: "#b9985a", red: "#9d3a2b", gold: "#d9a63b" };
 const crest = await loadImage(join(ROOT, "brand/logo.png"));
+const mark = await loadImage(join(ROOT, "brand/mark.png"));
 const out = (p, canvas) => writeFileSync(join(ROOT, p), canvas.toBuffer("image/png"));
 
 // Crest scaled to fit a box, centred.
-function draw(ctx, x, y, w, h) {
-  const s = Math.min(w / crest.width, h / crest.height);
-  ctx.drawImage(crest, x + (w - crest.width * s) / 2, y + (h - crest.height * s) / 2, crest.width * s, crest.height * s);
+function draw(ctx, x, y, w, h, img = crest) {
+  const s = Math.min(w / img.width, h / img.height);
+  ctx.drawImage(img, x + (w - img.width * s) / 2, y + (h - img.height * s) / 2, img.width * s, img.height * s);
 }
 
 // 1. The crest the pages show (72 px tall, so 360 px covers high-DPI screens and the player-card watermark).
@@ -29,7 +31,7 @@ const square = (size, bg) => {
   const c = createCanvas(size, size), ctx = c.getContext("2d");
   if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size); }
   const pad = bg ? size * 0.1 : 0;
-  draw(ctx, pad, pad, size - 2 * pad, size - 2 * pad);
+  draw(ctx, pad, pad, size - 2 * pad, size - 2 * pad, mark);
   return c;
 };
 out("brand/icon-32.png", square(32));
@@ -52,7 +54,7 @@ out("brand/apple-touch-icon.png", square(180, C.cream));
   ctx.strokeStyle = C.brass; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 1152, 582);
   draw(ctx, 80, 95, 330, 440);
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = C.gold; ctx.font = "34px Barlow"; ctx.fillText("WAXY SPLASH · EA FC PRO CLUBS", 470, 230);
+  ctx.fillStyle = C.gold; ctx.font = "34px Barlow"; ctx.fillText("WAXYSPLASH · EA FC PRO CLUBS", 470, 230);
   ctx.fillStyle = C.cream; ctx.font = "96px 'Barlow Condensed'"; ctx.fillText("WAXYS PHANTOMS", 468, 335);
   ctx.fillStyle = C.brass; ctx.font = "34px Barlow";
   ctx.fillText("Live on Twitch. Type !join and play with us.", 470, 420);
