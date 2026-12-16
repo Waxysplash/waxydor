@@ -309,6 +309,25 @@
       "opponent": "XI Outlaws",
       "date": "2026-12-16",
       "multiplier": 3
+    },
+    {
+      "matchId": "257284886390025",
+      "label": "3× game",
+      "opponent": "XI Outlaws",
+      "date": "2026-12-16",
+      "multiplier": 3
+    },
+    {
+      "matchId": "256986984180226",
+      "label": "",
+      "opponent": "2watt",
+      "date": "2026-12-16"
+    },
+    {
+      "matchId": "257180622340213",
+      "label": "",
+      "opponent": "NA Elite FC",
+      "date": "2026-12-16"
     }
   ],
   "bigGameWindows": [
