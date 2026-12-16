@@ -7,8 +7,8 @@
 (function () {
   if (document.body.classList.contains("obs")) return;
   const API = "https://waxydor-vote-api.vercel.app/api/";
-  const SHOP_URL = "shop.html"; // when the store opens with the supplier, point this at it (e.g. https://shop.waxysplash.com)
-  const SHOP_OPEN = false;
+  const SHOP_URL = "https://waxysplash-jpa-shop.fourthwall.com"; // Fourthwall store; switch to https://shop.waxysplash.com once that domain is connected
+  const SHOP_OPEN = true;
   const here = location.pathname.split("/").pop() || "index.html";
 
   // Small line icons, drawn in currentColor.
