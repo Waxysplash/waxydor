@@ -505,6 +505,27 @@
       "opponent": "chills fc",
       "date": "2026-12-07",
       "count": 2
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "progreekgamer111",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "count": 4
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "AuzzyBoz",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "count": 2
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "P_J_Gill",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "count": 2
     }
   ],
   "fanVote": {
@@ -855,6 +876,97 @@
       "opponent": "HCM United",
       "date": "2026-12-12",
       "note": "Man of the Stream, fan and gaffer voted: back from a hiatus, CB and ST, 5 goals in 4 games"
+    },
+    {
+      "matchId": "254888792240288",
+      "player": "Poke_1101",
+      "opponent": "Salty Sip Poon",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "AuzzyBoz",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "255018258860374",
+      "player": "Aowiiii",
+      "opponent": "Decim8 FC",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "progreekgamer111",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "255018258860374",
+      "player": "Probud07",
+      "opponent": "Decim8 FC",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "255162000990031",
+      "player": "Melo2Mellow",
+      "opponent": "Prime Elite",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "MXTTHlAS",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "255162000990031",
+      "player": "SAFC Wezzer",
+      "opponent": "Prime Elite",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "FoolishHaki",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "Mr WeeHee",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "P_J_Gill",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "DYL_597",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
+    },
+    {
+      "matchId": "254874984410487",
+      "player": "Amobi101",
+      "opponent": "webfrarfactsmz",
+      "date": "2026-12-15",
+      "note": "Man of the Stream (whole squad): cheered the captain up through a time of need"
     }
   ],
   "prPoints": [
