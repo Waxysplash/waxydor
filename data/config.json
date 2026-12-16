@@ -302,6 +302,13 @@
       "label": "",
       "opponent": "Greenleaf CF",
       "date": "2026-11-25"
+    },
+    {
+      "matchId": "257622010450480",
+      "label": "3× game",
+      "opponent": "XI Outlaws",
+      "date": "2026-12-16",
+      "multiplier": 3
     }
   ],
   "bigGameWindows": [
@@ -744,6 +751,13 @@
       "opponent": "OG OF FIFA",
       "date": "2026-11-23",
       "note": "Kamal called it live; logged on the game that had just finished (W 4-2)"
+    },
+    {
+      "matchId": "257622010450480",
+      "player": "Probud07",
+      "opponent": "XI Outlaws",
+      "date": "2026-12-16",
+      "note": "Kamal called it live; big game worth 3x"
     }
   ],
   "divisionOverride": {

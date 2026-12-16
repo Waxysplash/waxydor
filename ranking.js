@@ -33,7 +33,9 @@
     const baseBy = new Map(((snapshot && snapshot.members) || []).map((m) => [m.name, m]));
     const pts = (pos) => P[pos] || P.forward;
     // Big games are picked by the captain (config.bigGames); everything a player does in one counts bigGameMultiplier times.
-    const big = new Set((config.bigGames || []).map((b) => String(b.matchId)));
+    // An entry's own "multiplier" overrides that when the captain makes one game bigger than the rest (e.g. 3).
+    const bigMult = new Map((config.bigGames || []).map((b) => [String(b.matchId), n(b.multiplier) || C.bigGameMultiplier]));
+    const big = new Set(bigMult.keys());
     // A whole stream can be big: every match inside one of config.bigGameWindows [{ from, to, label }] counts too.
     for (const x of matches || []) if (bigWindow(config, x)) big.add(String(x.matchId));
     // Big misses are logged by the captain after the stream (config.bigMisses), one entry per miss.
@@ -75,7 +77,7 @@
       };
       let total = 0;
       for (const k in got) total += got[k];
-      const bigExtra = big.has(String(x.matchId)) || (C.playoffsAreBigGames && x.matchType === "playoffMatch") ? total * (C.bigGameMultiplier - 1) : 0;
+      const bigExtra = big.has(String(x.matchId)) || (C.playoffsAreBigGames && x.matchType === "playoffMatch") ? total * ((bigMult.get(String(x.matchId)) || C.bigGameMultiplier) - 1) : 0;
       got.streamMotm = (streamMotm.get(x.matchId + "|" + p.name) || 0) * n(P.streamMotm);
       got.pr = (prPoints.get(x.matchId + "|" + p.name) || 0) * n(P.pr);
       return { pos, cs, got, bigExtra };
