@@ -581,9 +581,9 @@
     "twitchToPlayer": {},
     "rtgLatest": {
       "note": "Newest Morocco Road to Glory episode on TikTok, promoted by the rtg timer (every 20 min while chat is active) and !rtg. Update ep, hook and tiktok when each episode posts.",
-      "ep": 11,
-      "hook": "Zabiri scored 8 in his first 2 games and we STILL went 8-7 😭",
-      "tiktok": "https://www.tiktok.com/@waxysplash/video/7717761526089731336"
+      "ep": 12,
+      "hook": "En-Nesyri off the bench with 4, Zabiri up to 15… and we STILL went 8-7 😤 Is Fellaini in or out?",
+      "tiktok": "https://www.tiktok.com/@waxysplash/video/7720345092740975924"
     },
     "tiktok": {
       "note": "WaxyBot on TikTok LIVE: tiktokbot/tiktok_relay.py on the stream PC forwards TikTok ! comments from Social Stream Ninja. Answers show as a toast on the vertical canvas and are typed into TikTok chat from the channel account. cooldown = seconds per TikTok viewer. twitchEcho also posts the answer in Twitch chat.",
