@@ -5,7 +5,7 @@
 <script>/* Sends github.io visitors to waxysplash.com. */var WAXY_FWD=true;if(WAXY_FWD&&location.hostname.endsWith("github.io")&&!/[?&]obs(=|&|$)/.test(location.search))location.replace("https://waxysplash.com/"+location.pathname.replace(/^\/waxydor\/?/,"")+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Club shop · Waxysplash</title>
-<meta name="description" content="The Waxys Phantoms club shop is coming soon. Crest tees, hoodies and more, printed to order.">
+<meta name="description" content="The Waxys Phantoms club shop is open. Home jersey, crest tees, hoodies and more, printed to order.">
 <link rel="canonical" href="https://waxysplash.com/shop.html">
 <link rel="icon" href="brand/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Waxysplash">
 <meta property="og:title" content="Club shop · Waxysplash">
-<meta property="og:description" content="The Waxys Phantoms club shop is coming soon. Crest tees, hoodies and more, printed to order.">
+<meta property="og:description" content="The Waxys Phantoms club shop is open. Home jersey, crest tees, hoodies and more, printed to order.">
 <meta property="og:url" content="https://waxysplash.com/shop.html">
 <meta property="og:image" content="https://waxysplash.com/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,8 +21,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=__BUILD__">
 <style>
-  /* Club shop, coming soon (26 Nov 2026). The store itself will live with the print-on-demand supplier;
-     when it opens, point SHOP_URL in nav.js and the buttons here at it. No prices or products are shown until they are real. */
+  /* Club shop (opened with Drop 01). The store itself lives on Fourthwall; SHOP_URL in nav.js and the links here point at it.
+     No prices here: they are set in USD on Fourthwall and shown in the buyer's currency, so they'd drift. */
   .shop-hero { position: relative; overflow: hidden; text-align: center; padding: clamp(36px, 6vw, 72px) 20px; margin: 18px 0 16px; border-radius: 24px; border: 1px solid var(--line-2);
     background: radial-gradient(60% 80% at 50% 0%, rgba(157,58,43,.55), transparent 70%), repeating-linear-gradient(90deg, rgba(233,220,187,.025) 0 64px, transparent 64px 128px), linear-gradient(160deg, #2d2c1e, #15150e); }
   .shop-hero img { width: 120px; filter: drop-shadow(0 14px 24px rgba(0,0,0,.5)); }
@@ -32,7 +32,7 @@
   .shop-hero p { margin: 14px auto 22px; max-width: 34em; color: var(--muted); font-size: 17px; }
   .shop-hero .cta-row { justify-content: center; }
   .drop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .item { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; text-align: center; overflow: hidden; }
+  .item { display: block; text-decoration: none; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; text-align: center; overflow: hidden; }
   .item .pic { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; margin-bottom: 12px;
     background: radial-gradient(70% 70% at 50% 40%, #3a3826, #1f1e15); }
   .item .pic img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 20px rgba(0,0,0,.45)); }
@@ -52,22 +52,23 @@
 <div class="wrap">
   <section class="shop-hero">
     <img src="brand/crest.png" alt="Waxys Phantoms crest">
-    <div><span class="stamp">Coming soon</span></div>
+    <div><span class="stamp">Drop 01 is live</span></div>
     <h1>The club shop</h1>
-    <p>Wear the crest. The first Waxys Phantoms drop is on the way. Be in the Discord or follow on TikTok and you'll hear the moment it opens.</p>
+    <p>Wear the crest. The first Waxys Phantoms drop is out now: the home jersey, crest tees, the hoodie and more, printed to order and shipped to your door.</p>
     <div class="cta-row">
-      <a class="cta gold" href="https://discord.gg/5Uu3nVP" target="_blank" rel="noopener">Get pinged on Discord ↗</a>
-      <a class="cta" href="https://www.tiktok.com/@waxysplash" target="_blank" rel="noopener">Follow on TikTok ↗</a>
+      <a class="cta gold" href="https://waxysplash-jpa-shop.fourthwall.com" target="_blank" rel="noopener">Shop the drop ↗</a>
+      <a class="cta" href="https://discord.gg/5Uu3nVP" target="_blank" rel="noopener">Join the Discord ↗</a>
     </div>
   </section>
 
-  <div class="sec-head rv"><h2>The first drop <em>(sneak peek)</em></h2></div>
+  <div class="sec-head rv"><h2>Drop 01</h2></div>
   <div class="drop rv">
-    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/home-jersey.webp" alt="Phantoms home jersey, red pinstripe with the crest and PHANTOMS" loading="lazy"></div><b>Home jersey</b><span>Club red</span></div>
-    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/training-top.webp" alt="Phantoms training top in red" loading="lazy"></div><b>Training top</b><span>Club red</span></div>
-    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/phantoms-hoodie.webp" alt="Olive Phantoms hoodie with the crest" loading="lazy"></div><b>Phantoms hoodie</b><span>Olive</span></div>
-    <div class="item"><span class="lock">Soon</span><div class="pic"><img src="merch/crest-tee.webp" alt="Cream crest tee" loading="lazy"></div><b>Crest tee</b><span>Cream</span></div>
+    <a class="item" href="https://waxysplash-jpa-shop.fourthwall.com/products/phantoms-home-jersey" target="_blank" rel="noopener"><div class="pic"><img src="merch/home-jersey.webp" alt="Phantoms home jersey: club red with fading stripes, the crest and PHANTOMS on the chest" loading="lazy"></div><b>Home jersey</b><span>Club red</span></a>
+    <a class="item" href="https://waxysplash-jpa-shop.fourthwall.com/products/phantoms-hoodie" target="_blank" rel="noopener"><div class="pic"><img src="merch/phantoms-hoodie.webp" alt="Military green Phantoms hoodie with the crest centred on the chest" loading="lazy"></div><b>Phantoms hoodie</b><span>Military green</span></a>
+    <a class="item" href="https://waxysplash-jpa-shop.fourthwall.com/products/crest-tee-2" target="_blank" rel="noopener"><div class="pic"><img src="merch/crest-tee.webp" alt="Ivory tee with the big Waxys Phantoms crest" loading="lazy"></div><b>Crest tee</b><span>Ivory</span></a>
+    <a class="item" href="https://waxysplash-jpa-shop.fourthwall.com/products/club-tee-2" target="_blank" rel="noopener"><div class="pic"><img src="merch/club-tee.webp" alt="Pepper tee with the crest on the left chest" loading="lazy"></div><b>Club tee</b><span>Pepper</span></a>
   </div>
+  <p class="rv" style="text-align:center;margin:14px 0 0"><a class="cta" href="https://waxysplash-jpa-shop.fourthwall.com" target="_blank" rel="noopener">See all 9 pieces ↗</a></p>
 
   <div class="facts rv">
     <div><b>Printed to order</b><p>Every piece is made when you order it, so nothing sits in a warehouse and sizes don't sell out.</p></div>
