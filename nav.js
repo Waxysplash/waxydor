@@ -7,7 +7,7 @@
 (function () {
   if (document.body.classList.contains("obs")) return;
   const API = "https://waxydor-vote-api.vercel.app/api/";
-  const SHOP_URL = "https://waxysplash-jpa-shop.fourthwall.com"; // Fourthwall store; switch to https://shop.waxysplash.com once that domain is connected
+  const SHOP_URL = "https://shop.waxysplash.com"; // Fourthwall store on our own domain
   const SHOP_OPEN = true;
   const here = location.pathname.split("/").pop() || "index.html";
 
