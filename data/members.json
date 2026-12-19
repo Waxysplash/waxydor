@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T08:29:03.219Z",
+  "fetchedAt": "2026-12-19T14:34:11.243Z",
   "members": [
     {
       "name": "jojoflow_tfc_12",
@@ -1044,48 +1044,12 @@
       "prevGoals9": "0",
       "prevGoals10": "0",
       "favoritePosition": "forward"
-    },
-    {
-      "name": "Amobi101",
-      "gamesPlayed": "4",
-      "winRate": "75",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "1",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "19",
-      "passSuccessRate": "73",
-      "ratingAve": "5.9",
-      "tacklesMade": "0",
-      "tackleSuccessRate": "0",
-      "proName": "a. ramos",
-      "proPos": "5",
-      "proStyle": "0",
-      "proHeight": "196",
-      "proNationality": "14",
-      "proOverall": "84",
-      "proOverallStr": "84",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "defender"
     }
   ],
   "positionCount": {
     "midfielder": 11,
     "goalkeeper": 1,
     "forward": 12,
-    "defender": 6
+    "defender": 5
   }
 }
