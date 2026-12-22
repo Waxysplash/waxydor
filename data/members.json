@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T12:17:05.491Z",
+  "fetchedAt": "2026-12-22T19:23:48.689Z",
   "members": [
     {
       "name": "P_J_Gill",
@@ -794,42 +794,6 @@
       "favoritePosition": "forward"
     },
     {
-      "name": "a4bdullahz_",
-      "gamesPlayed": "5",
-      "winRate": "100",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "2",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "78",
-      "passSuccessRate": "90",
-      "ratingAve": "6.8",
-      "tacklesMade": "4",
-      "tackleSuccessRate": "50",
-      "proName": "M. Makelele",
-      "proPos": "5",
-      "proStyle": "0",
-      "proHeight": "178",
-      "proNationality": "18",
-      "proOverall": "78",
-      "proOverallStr": "78",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "defender"
-    },
-    {
       "name": "FoolishHaki",
       "gamesPlayed": "27",
       "winRate": "77",
@@ -978,6 +942,6 @@
     "midfielder": 10,
     "goalkeeper": 1,
     "forward": 12,
-    "defender": 4
+    "defender": 3
   }
 }
