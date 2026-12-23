@@ -1007,6 +1007,20 @@
       "opponent": "XI Outlaws",
       "date": "2026-12-16",
       "note": "Man of the Stream: pen save in a 3x game. Honourable mentions Julian and Tommy Griez"
+    },
+    {
+      "matchId": "272902594060271",
+      "player": "Joshthomas213",
+      "opponent": "PIR8S",
+      "date": "2026-12-22",
+      "note": "Man of the Stream (shared): coachable, delivers when needed. 9 goals, 3 assists in 9 games"
+    },
+    {
+      "matchId": "272902594060271",
+      "player": "MXTTHlAS",
+      "opponent": "PIR8S",
+      "date": "2026-12-22",
+      "note": "Man of the Stream (shared): Swiss Army knife, an absolute beauty"
     }
   ],
   "prPoints": [
@@ -1043,6 +1057,27 @@
       "opponent": "Veri Cani FC",
       "date": "2026-12-12",
       "note": "Good PR all stream"
+    },
+    {
+      "matchId": "272902594060271",
+      "player": "Joshthomas213",
+      "opponent": "PIR8S",
+      "date": "2026-12-22",
+      "note": "Gifted subs all stream"
+    },
+    {
+      "matchId": "272902594060271",
+      "player": "Seago9906",
+      "opponent": "PIR8S",
+      "date": "2026-12-22",
+      "note": "Always takes accountability"
+    },
+    {
+      "matchId": "272902594060271",
+      "player": "MXTTHlAS",
+      "opponent": "PIR8S",
+      "date": "2026-12-22",
+      "note": "Constant GGs"
     }
   ]
 }
