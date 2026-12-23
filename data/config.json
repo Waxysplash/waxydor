@@ -558,14 +558,14 @@
       "player": "progreekgamer111",
       "opponent": "FAMOUS LOSSERS",
       "date": "2026-12-22",
-      "count": 1
+      "count": 3
     },
     {
       "matchId": "272756591740295",
       "player": "WJB_Chosen",
       "opponent": "JoshNDrake",
       "date": "2026-12-22",
-      "count": 1
+      "count": 2
     }
   ],
   "fanVote": {
@@ -763,7 +763,15 @@
       "Waxys Phantoms squad regulars don't queue. The queue fills the spots that are left."
     ]
   },
-  "penMisses": [],
+  "penMisses": [
+    {
+      "matchId": "272902594060271",
+      "player": "Joshthomas213",
+      "opponent": "PIR8S",
+      "date": "2026-12-22",
+      "note": "Game not given; logged on the last game of the stream"
+    }
+  ],
   "penSaves": [
     {
       "matchId": "166362792550275",
