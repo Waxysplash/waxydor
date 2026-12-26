@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T01:11:54.726Z",
+  "fetchedAt": "2026-12-26T07:17:27.417Z",
   "members": [
     {
       "name": "P_J_Gill",
@@ -468,42 +468,6 @@
       "prevGoals9": "0",
       "prevGoals10": "0",
       "favoritePosition": "defender"
-    },
-    {
-      "name": "Aowiiii",
-      "gamesPlayed": "9",
-      "winRate": "100",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "1",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "149",
-      "passSuccessRate": "92",
-      "ratingAve": "7.3",
-      "tacklesMade": "10",
-      "tackleSuccessRate": "43",
-      "proName": "K. Kleitavious",
-      "proPos": "14",
-      "proStyle": "0",
-      "proHeight": "172",
-      "proNationality": "95",
-      "proOverall": "86",
-      "proOverallStr": "86",
-      "manOfTheMatch": "1",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "midfielder"
     },
     {
       "name": "FIZXHY",
@@ -975,7 +939,7 @@
     }
   ],
   "positionCount": {
-    "midfielder": 9,
+    "midfielder": 8,
     "goalkeeper": 1,
     "forward": 12,
     "defender": 5
