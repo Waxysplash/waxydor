@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T03:59:23.003Z",
+  "fetchedAt": "2026-12-27T07:56:31.964Z",
   "members": [
     {
       "name": "P_J_Gill",
@@ -578,42 +578,6 @@
       "favoritePosition": "forward"
     },
     {
-      "name": "zano_kraiser21",
-      "gamesPlayed": "1",
-      "winRate": "0",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "0",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "0",
-      "passSuccessRate": "0",
-      "ratingAve": "6.8",
-      "tacklesMade": "0",
-      "tackleSuccessRate": "0",
-      "proName": "Z. Kaira",
-      "proPos": "14",
-      "proStyle": "0",
-      "proHeight": "182",
-      "proNationality": "45",
-      "proOverall": "80",
-      "proOverallStr": "80",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "midfielder"
-    },
-    {
       "name": "oxi7522",
       "gamesPlayed": "13",
       "winRate": "53",
@@ -939,7 +903,7 @@
     }
   ],
   "positionCount": {
-    "midfielder": 8,
+    "midfielder": 7,
     "goalkeeper": 1,
     "forward": 12,
     "defender": 5
