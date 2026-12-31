@@ -340,6 +340,11 @@
       "from": "2026-11-19T21:30:00Z",
       "to": "2026-11-20T07:00:00Z",
       "label": "Big stream"
+    },
+    {
+      "from": "2026-12-31T17:30:00Z",
+      "to": "2026-12-31T20:45:00Z",
+      "label": "New Year's Eve stream, 1.5x"
     }
   ],
   "bigMisses": [
@@ -1092,6 +1097,13 @@
       "opponent": "Xen FC",
       "date": "2026-12-30",
       "note": "Man of the Stream: played defence and midfield, all-around beauty all stream"
+    },
+    {
+      "matchId": "298870404380037",
+      "player": "SDxMoNsTeRx",
+      "opponent": "FC Mozambique",
+      "date": "2026-12-31",
+      "note": "Man of the Stream: solid at centre mid, tried to fill the gaffer's shoes at CAM"
     }
   ],
   "prPoints": [
@@ -1170,6 +1182,13 @@
       "opponent": "Xen FC",
       "date": "2026-12-30",
       "note": "Gifted a sub, always chatting with the boys at halftime"
+    },
+    {
+      "matchId": "298870404380037",
+      "player": "CHIN0_LOKZ650",
+      "opponent": "FC Mozambique",
+      "date": "2026-12-31",
+      "note": "Put up with the gaffer's rancid coaching and heavy pressure"
     }
   ]
 }
