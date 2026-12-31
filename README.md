@@ -15,6 +15,7 @@ All under `overlays/`, all pull live data from the tracker and share one look (`
 | In-game HUD (transparent) | `overlays/hud.html` | `?md=12` · `&noticker=1` · `&noplate=1` |
 | Half time / BRB | `overlays/brb.html` | `?title=Half|time` · `&sub=Back in five` |
 | Full time | `overlays/ending.html` | `?raid=StreamerName` · `&next=Sat 7PM CT` · `&md=12` |
+| Now playing, Spotify (transparent, 560×110) | `overlays/nowplaying.html`, opened as `http://127.0.0.1:8765/overlays/nowplaying.html` | needs the local helper running (`WaxySplash\nowplaying\Start now playing.bat`) · pops up 10 s per new song · `?for=20` seconds · `?for=0` stay on while music plays · `&side=right` · `&art=0` · `&label=0` |
 | Lower third (transparent) | `overlays/lowerthird.html` | `?title=Press conference` · `&sub=...` · `&for=12` seconds · `&pos=right` |
 | Vertical 1080×1920, Road to Glory (brass bar on the facecam/game seam) | `overlays/vertical-brand.html` | follows the Twitch title/category (Road to Glory vs Waxys Phantoms · Pro Clubs) unless `&mode=rtg` or `&mode=proclubs` · `?ep=1` · `&seam=640` · `&div=7&rating=80&coins=12k&record=3W 1L` · `&hook=...&hookfor=4` · `&side=right` · `&bar=0` · `&crest=0` · `&series=` |
 | Vertical 1080×1920, Pro Clubs | `overlays/vertical.html` | `?title=Could your captain do *this*?` (`|` = line break, `*word*` = gold) · `&md=12` · `&handle=@name` · `&table=0` · `&bg=1` · `&pos=bottom` |
