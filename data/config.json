@@ -566,6 +566,27 @@
       "opponent": "JoshNDrake",
       "date": "2026-12-22",
       "count": 2
+    },
+    {
+      "matchId": "296782853130036",
+      "player": "CHIN0_LOKZ650",
+      "opponent": "Xen FC",
+      "date": "2026-12-30",
+      "count": 5
+    },
+    {
+      "matchId": "296816702130379",
+      "player": "progreekgamer111",
+      "opponent": "FC Smooth Brain",
+      "date": "2026-12-30",
+      "count": 10
+    },
+    {
+      "matchId": "296956324010405",
+      "player": "Joshthomas213",
+      "opponent": "Salvas FC",
+      "date": "2026-12-30",
+      "count": 4
     }
   ],
   "fanVote": {
@@ -1043,6 +1064,13 @@
       "opponent": "PIR8S",
       "date": "2026-12-22",
       "note": "Man of the Stream (shared): Swiss Army knife, an absolute beauty"
+    },
+    {
+      "matchId": "296782853130036",
+      "player": "MXTTHlAS",
+      "opponent": "Xen FC",
+      "date": "2026-12-30",
+      "note": "Man of the Stream: played defence and midfield, all-around beauty all stream"
     }
   ],
   "prPoints": [
@@ -1107,6 +1135,20 @@
       "opponent": "PIR8S",
       "date": "2026-12-26",
       "note": "Not game related: clear comms in the Discord and first to say Merry Christmas. Logged on his latest game"
+    },
+    {
+      "matchId": "296816702130379",
+      "player": "progreekgamer111",
+      "opponent": "FC Smooth Brain",
+      "date": "2026-12-30",
+      "note": "First in the locker room, gifted a sub"
+    },
+    {
+      "matchId": "296782853130036",
+      "player": "MXTTHlAS",
+      "opponent": "Xen FC",
+      "date": "2026-12-30",
+      "note": "Gifted a sub, always chatting with the boys at halftime"
     }
   ]
 }
