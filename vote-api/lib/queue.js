@@ -14,6 +14,11 @@ const ALIAS = { STRIKER: "ST", CF: "ST", KEEPER: "GK", GOALIE: "GK", GOALKEEPER:
 const GROUPS = { CB: ["LCB", "RCB"], CM: ["LCM", "RCM"], CDM: ["LCM", "RCM"], MID: ["LCM", "RCM"], DEF: ["LCB", "RCB", "LB", "RB"], WINGER: ["LW", "RW"], WING: ["LW", "RW"] };
 const openSlots = (rules) => (rules.slots || SLOTS).filter((p) => p !== rules.captainSlot);
 const lineOf = (s, pos) => s.waiting.filter((e) => e.pos === pos);
+// Someone on the pitch can !join again to hold a place for their next go (31 Dec 2026). They can't be called up
+// until they're off, so the people who can come on are the ones waiting who aren't playing.
+const onPitch = (s, e) => s.playing.some((p) => p.login === e.login);
+const canComeOn = (s) => s.waiting.filter((e) => !onPitch(s, e));
+const sameAs = (e) => (x) => x.login === e.login;
 // Turns what someone typed into a spot: a slot, "ANY", "CAPTAIN" (the captain's spot) or null (not a position).
 function resolve(t, s, rules) {
   const u = String(t || "").toUpperCase(), open = openSlots(rules);
@@ -59,12 +64,13 @@ async function withLock(fn) {
 }
 
 // s.waiting is kept in queue order. Subs (with sub priority on) go in behind the subs already at
-// the front and ahead of everyone else; non-subs go to the back.
+// the front and ahead of everyone else; non-subs go to the back. Rejoining from the pitch (again) always
+// goes to the back, sub or not, and a sub joining fresh goes ahead of a sub who has rejoined.
 export const ordered = (s) => s.waiting;
-function enqueue(s, rules, e) {
-  const entry = { login: e.login, name: e.name, pos: e.pos || "ANY", note: e.note || "", sub: !!e.sub, ...(e.tiktok ? { tiktok: true } : {}) };
+function enqueue(s, rules, e, again = false) {
+  const entry = { login: e.login, name: e.name, pos: e.pos || "ANY", note: e.note || "", sub: !!e.sub, ...(e.tiktok ? { tiktok: true } : {}), ...(again ? { again: true } : {}) };
   let i = s.waiting.length;
-  if (rules.subPriority && entry.sub) { i = 0; while (i < s.waiting.length && s.waiting[i].sub) i++; }
+  if (rules.subPriority && entry.sub && !again) { i = 0; while (i < s.waiting.length && s.waiting[i].sub && !s.waiting[i].again) i++; }
   s.waiting.splice(i, 0, entry);
 }
 
@@ -74,7 +80,7 @@ export function publicView(s, rules) {
     open: s.open, updatedAt: s.updatedAt,
     formation: { name: rules.formation || "4-3-3 Attack", slots: rules.slots || SLOTS, captainSlot: rules.captainSlot || null },
     playing: s.playing.map(({ login, name, pos, note, sub, tiktok, left }) => ({ login, name, pos, note, sub, tiktok: !!tiktok, matchesLeft: left })),
-    waiting: ordered(s, rules).map(({ login, name, pos, note, sub, tiktok }) => ({ login, name, pos, note, sub, tiktok: !!tiktok })),
+    waiting: ordered(s, rules).map((e) => ({ login: e.login, name: e.name, pos: e.pos, note: e.note, sub: e.sub, tiktok: !!e.tiktok, onPitch: onPitch(s, e) })),
   };
 }
 
@@ -122,21 +128,24 @@ export async function command(c, args, chatter, rules, isFollower) {
       const who = chatter.tiktok ? chatter.name : `@${chatter.name}`;
       return withLock((s) => {
         if (!s.open) return `${who} the queue is closed right now.`;
-        if (s.playing.some((e) => e.login === me)) return `${who} you're on the pitch already.`;
+        // On the pitch: !join again takes a place at the back of the line for their next go.
+        const on = s.playing.some((e) => e.login === me);
         fixAll(s, rules);
         const asked = args.map((a) => resolve(a, s, rules)).filter(Boolean);
         if (asked[0] === "CAPTAIN") return `${who} ${rules.captainSlot} is the gaffer's spot. Pick another: ${openSlots(rules).join(" ")}, or ANY. e.g. !join ST`;
-        const pos = asked[0] || "ANY";
+        // Rejoining from the pitch with no spot named: the line for the spot they're playing.
+        const pos = asked[0] || (on && s.playing.find((e) => e.login === me).pos) || "ANY";
         // Anything else after !join is kept as their note (e.g. their EA name).
         const note = args.filter((a) => !resolve(a, s, rules)).join(" ").replace(/\s+/g, " ").trim().slice(0, 40);
         const old = s.waiting.find((e) => e.login === me);
         if (old) {
           // Same list place; only the position line (and note) changes.
           Object.assign(old, { pos: asked[0] ? pos : old.pos, note: note || old.note, sub: !!chatter.sub });
-          return `${who} you're already in: ${lineText(s, old)}.`;
+          return `${who} you're already in: ${lineText(s, old)}${on ? ", for after this turn" : ""}.`;
         }
-        enqueue(s, rules, { login: me, name: chatter.name, pos, note, sub: chatter.sub, tiktok: chatter.tiktok });
+        enqueue(s, rules, { login: me, name: chatter.name, pos, note, sub: chatter.sub, tiktok: chatter.tiktok }, on);
         const e = s.waiting.find((x) => x.login === me);
+        if (on) return `${who} you're back in line for another go: ${lineText(s, e)}.`;
         return `${who} you're in: ${lineText(s, e)}${chatter.sub && rules.subPriority ? " · ⭐ sub priority" : ""}.${pos === "ANY" ? " Add a spot to pick one, e.g. !join LCB" : ""}`;
       });
     }
@@ -155,7 +164,7 @@ export async function command(c, args, chatter, rules, isFollower) {
       const on = s.playing.some((e) => e.login === me);
       // How many are in line for each spot of the formation, then the any-position line.
       const lines = [...openSlots(rules), "ANY"].map((p) => [p, lineOf(s, p).length]).filter(([, k]) => k).map(([p, k]) => `${p} ${k}`).join(", ");
-      return `${s.open ? "Queue OPEN" : "Queue closed"} · ${list.length} waiting${lines ? " · in line: " + lines : ""}${on ? ` · @${chatter.name} you're playing now` : mine ? ` · @${chatter.name} you're ${lineText(s, mine)}` : ""}`;
+      return `${s.open ? "Queue OPEN" : "Queue closed"} · ${list.length} waiting${lines ? " · in line: " + lines : ""}${on ? ` · @${chatter.name} you're playing now${mine ? `, then ${lineText(s, mine)}` : ""}` : mine ? ` · @${chatter.name} you're ${lineText(s, mine)}` : ""}`;
     }
   }
 
@@ -177,16 +186,18 @@ export async function command(c, args, chatter, rules, isFollower) {
         const want = wantSet && wantSet.length ? wantSet : null;
         const called = [];
         for (let i = 0; i < count; i++) {
-          const list = ordered(s, rules);
+          const list = canComeOn(s);
           const pick = c === "!pick" ? list.find((e) => is(e, target))
             : c === "!random" ? list[Math.floor(Math.random() * list.length)]
             : want ? list.find((e) => want.includes(e.pos)) || list.find((e) => e.pos === "ANY") : list[0];
           if (!pick) break;
           s.waiting = s.waiting.filter((e) => e !== pick);
           const pos = want && !want.includes(pick.pos) ? want[0] : pick.pos;
+          delete pick.again;
           s.playing.push({ ...pick, pos, left: turns(rules, pick.sub), calledAt: Date.now() });
           called.push({ ...pick, pos });
         }
+        if (!called.length && c === "!pick" && s.playing.some((e) => is(e, target))) return `${target} is still on the pitch.`;
         if (!called.length) return c === "!pick" ? `${target || "That player"} isn't waiting in the queue.` : want ? `Nobody in line for ${want.join(" or ")}, or for any position.` : "Nobody waiting in the queue.";
         return `${called.map((e) => `${tag(e)}${e.pos !== "ANY" ? ` (${e.pos})` : ""}`).join(", ")} you're up! Watch for the Waxys Phantoms invite and accept it within ${rules.inviteMinutes} minutes.${called.length === 1 ? ` ${turns(rules, called[0].sub)} match${turns(rules, called[0].sub) === 1 ? "" : "es"}${called[0].note ? ` · ${called[0].note}` : ""}.` : ""}` +
           await sign(called, rules).catch((e) => { console.error("signing", e.message); return ""; }) +
@@ -197,25 +208,29 @@ export async function command(c, args, chatter, rules, isFollower) {
       // Take someone out without a ban (left, wrong person, etc.).
       return withLock((s) => {
         const was = [...s.waiting, ...s.playing].find((x) => is(x, target));
-        s.waiting = s.waiting.filter((x) => x !== was); s.playing = s.playing.filter((x) => x !== was);
+        if (was) { s.waiting = s.waiting.filter((x) => !sameAs(was)(x)); s.playing = s.playing.filter((x) => !sameAs(was)(x)); }
         return was ? `${tag(was)} removed from the queue.` : `${target || "That player"} isn't in the queue.`;
       });
     case "!ft": case "!fulltime":
-      // After each match: everyone from the queue on the pitch uses up a match. Turn over: back of the queue, unless nobody's waiting.
+      // After each match: everyone from the queue on the pitch uses up a match. Turn over: off the pitch, unless nobody
+      // can come on. Nobody is put back in line automatically (31 Dec 2026): whoever wants another go types !join,
+      // which they can do while still playing.
       return withLock((s) => {
         if (!s.playing.length) return "Nobody from the queue is on the pitch.";
-        const done = [], stay = [];
+        const done = [], stay = [], someoneWaiting = canComeOn(s).length > 0;
         for (const e of s.playing) {
           e.left--;
           if (e.left > 0) continue;
-          if (s.waiting.length) { done.push(e); enqueue(s, rules, e); }
+          if (someoneWaiting) done.push(e);
           else { e.left = turns(rules, e.sub); stay.push(e); }
         }
         s.playing = s.playing.filter((e) => !done.includes(e));
+        // Staying on is their next go, so it uses up the place they took with !join.
+        s.waiting = s.waiting.filter((w) => !stay.some(sameAs(w)));
         const parts = [];
-        if (done.length) parts.push(`Turn over for ${done.map(tag).join(", ")}, back in the queue. Thanks for playing!`);
+        if (done.length) parts.push(`Turn over for ${done.map(tag).join(", ")}. Thanks for playing!${done.some((e) => !s.waiting.some(sameAs(e))) ? " Type !join for another go." : ""}`);
         if (stay.length) parts.push(`${stay.map(tag).join(", ")} stay on, nobody's waiting.`);
-        if (done.length && s.waiting.length) parts.push(`${done.length} spot${done.length === 1 ? "" : "s"} open: !next to call up the next player.`);
+        if (done.length) parts.push(`${done.length} spot${done.length === 1 ? "" : "s"} open: !next to call up the next player.`);
         return parts.join(" ") || `Match counted. ${s.playing.map((e) => `${e.name} ${e.left} left`).join(", ")}`;
       });
     case "!back":
@@ -224,6 +239,7 @@ export async function command(c, args, chatter, rules, isFollower) {
         const e = s.playing.find((x) => is(x, target));
         if (!e) return `${target || "That player"} isn't on the pitch from the queue.`;
         s.playing = s.playing.filter((x) => x !== e);
+        s.waiting = s.waiting.filter((x) => !sameAs(e)(x));
         s.waiting.unshift({ login: e.login, name: e.name, pos: e.pos, note: e.note, sub: e.sub, ...(e.tiktok ? { tiktok: true } : {}) });
         return `${tag(e)} is back in the queue at #1.`;
       });
@@ -233,6 +249,7 @@ export async function command(c, args, chatter, rules, isFollower) {
         const e = s.playing.find((x) => is(x, target));
         if (!e) return `${target || "That player"} isn't on the pitch from the queue.`;
         s.playing = s.playing.filter((x) => x !== e);
+        s.waiting = s.waiting.filter((x) => !sameAs(e)(x));
         // Missed the invite: back in line behind the next noShowPenalty players, sub or not.
         s.waiting.splice(Math.min(rules.noShowPenalty, s.waiting.length), 0, { login: e.login, name: e.name, pos: e.pos, note: e.note, sub: e.sub, ...(e.tiktok ? { tiktok: true } : {}) });
         return `${tag(e)} missed the invite, back in the queue, ${lineText(s, s.waiting.find((x) => x.login === e.login))}. !next for the next player.`;
@@ -242,7 +259,7 @@ export async function command(c, args, chatter, rules, isFollower) {
       return withLock(async (s) => {
         if (!target) return "Usage: !kick @name";
         const was = [...s.waiting, ...s.playing].find((x) => is(x, target));
-        s.waiting = s.waiting.filter((x) => x !== was); s.playing = s.playing.filter((x) => x !== was);
+        if (was) { s.waiting = s.waiting.filter((x) => !sameAs(was)(x)); s.playing = s.playing.filter((x) => !sameAs(was)(x)); }
         await redis("SET", "queue:ban:" + (was ? was.login : target), "1", "EX", 12 * 3600);
         return `${was ? tag(was) : target} is out of the queue for tonight.`;
       });

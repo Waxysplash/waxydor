@@ -162,9 +162,9 @@
     if (e) $("#captain").insertAdjacentHTML("afterbegin", `${esc(e.message)} `);
   }
 
-  const row = (e, i, playing) => `<div class="q-row ${e.sub ? "sub" : ""}${captain && !playing ? " pick" : ""}${captain && playing ? " has-acts" : ""}"${captain && !playing ? ` data-login="${esc(e.login)}" title="Put ${esc(e.name)} on the pitch"` : ""}><div class="rk">${playing ? "▶" : i + 1}</div>
+  const row = (e, i, playing) => `<div class="q-row ${e.sub ? "sub" : ""}${captain && !playing && !e.onPitch ? " pick" : ""}${captain && playing ? " has-acts" : ""}"${captain && !playing && !e.onPitch ? ` data-login="${esc(e.login)}" title="Put ${esc(e.name)} on the pitch"` : ""}><div class="rk">${playing ? "▶" : i + 1}</div>
     <div class="nm">${esc(e.name)}${e.sub ? '<span class="badge-sub">SUB</span>' : ""}${e.tiktok ? '<span class="badge-sub badge-tt" title="From TikTok LIVE: invite their EA name">TIKTOK</span>' : ""}${e.note ? `<small>${esc(e.note)}</small>` : ""}</div>
-    ${playing ? `<div class="ps">${e.pos && e.pos !== "ANY" ? esc(e.pos) : ""}</div>` : ""}<div class="left">${playing ? `${e.matchesLeft} match${e.matchesLeft === 1 ? "" : "es"} left` : ""}</div>${captain && playing ? `<div class="acts">
+    ${playing ? `<div class="ps">${e.pos && e.pos !== "ANY" ? esc(e.pos) : ""}</div>` : ""}<div class="left">${playing ? `${e.matchesLeft} match${e.matchesLeft === 1 ? "" : "es"} left` : e.onPitch ? "playing now" : ""}</div>${captain && playing ? `<div class="acts">
     <button data-act="back" data-login="${esc(e.login)}" title="Back to the front of the queue">Back to queue</button><button data-act="remove" data-login="${esc(e.login)}" title="Take off the pitch and out of the queue">Remove</button></div>` : ""}</div>`;
   // Where each spot of the formation sits on the pitch (x %, y %), attack at the top.
   const SPOT = { LW: [17, 15], ST: [50, 10], RW: [83, 15], CAM: [50, 33], LCM: [30, 51], RCM: [70, 51], LDM: [35, 58], RDM: [65, 58], CDM: [50, 58],
