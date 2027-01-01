@@ -1,42 +1,6 @@
 {
-  "fetchedAt": "2027-01-01T11:07:31.381Z",
+  "fetchedAt": "2027-01-01T18:52:12.004Z",
   "members": [
-    {
-      "name": "jojoflow_tfc_12",
-      "gamesPlayed": "13",
-      "winRate": "53",
-      "goals": "0",
-      "assists": "0",
-      "cleanSheetsDef": "0",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "0",
-      "passesMade": "160",
-      "passSuccessRate": "81",
-      "ratingAve": "6.9",
-      "tacklesMade": "14",
-      "tackleSuccessRate": "26",
-      "proName": "Flow",
-      "proPos": "14",
-      "proStyle": "0",
-      "proHeight": "178",
-      "proNationality": "70",
-      "proOverall": "83",
-      "proOverallStr": "83",
-      "manOfTheMatch": "0",
-      "redCards": "0",
-      "prevGoals": "0",
-      "prevGoals1": "0",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "0",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
-      "favoritePosition": "midfielder"
-    },
     {
       "name": "P_J_Gill",
       "gamesPlayed": "118",
@@ -1191,7 +1155,7 @@
     }
   ],
   "positionCount": {
-    "midfielder": 11,
+    "midfielder": 10,
     "goalkeeper": 1,
     "forward": 16,
     "defender": 5
