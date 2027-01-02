@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T18:52:12.004Z",
+  "fetchedAt": "2027-01-02T00:22:22.912Z",
   "members": [
     {
       "name": "P_J_Gill",
@@ -431,42 +431,6 @@
       "prevGoals8": "1",
       "prevGoals9": "3",
       "prevGoals10": "4",
-      "favoritePosition": "forward"
-    },
-    {
-      "name": "Seago9906",
-      "gamesPlayed": "12",
-      "winRate": "66",
-      "goals": "3",
-      "assists": "6",
-      "cleanSheetsDef": "0",
-      "cleanSheetsGK": "0",
-      "shotSuccessRate": "42",
-      "passesMade": "194",
-      "passSuccessRate": "81",
-      "ratingAve": "7.7",
-      "tacklesMade": "15",
-      "tackleSuccessRate": "44",
-      "proName": "Seago",
-      "proPos": "25",
-      "proStyle": "0",
-      "proHeight": "188",
-      "proNationality": "14",
-      "proOverall": "87",
-      "proOverallStr": "87",
-      "manOfTheMatch": "2",
-      "redCards": "0",
-      "prevGoals": "1",
-      "prevGoals1": "1",
-      "prevGoals2": "0",
-      "prevGoals3": "0",
-      "prevGoals4": "0",
-      "prevGoals5": "0",
-      "prevGoals6": "0",
-      "prevGoals7": "1",
-      "prevGoals8": "0",
-      "prevGoals9": "0",
-      "prevGoals10": "0",
       "favoritePosition": "forward"
     },
     {
@@ -1157,7 +1121,7 @@
   "positionCount": {
     "midfielder": 10,
     "goalkeeper": 1,
-    "forward": 16,
+    "forward": 15,
     "defender": 5
   }
 }
